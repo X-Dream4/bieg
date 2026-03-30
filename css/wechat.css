@@ -1,0 +1,8 @@
+/* 占位，第四批次填充 */
+.wechat-root {
+  width: 100%;
+  height: 100%;
+  background: #ededed;
+  display: flex;
+  flex-direction: column;
+}

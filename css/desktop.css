@@ -1,0 +1,236 @@
+/* ===== 桌面根容器 ===== */
+.desktop-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== 壁纸 ===== */
+.wallpaper-gradient-1 {
+  background: linear-gradient(160deg, #1a1a3e 0%, #0d2137 40%, #0a3d2b 100%);
+}
+.wallpaper-gradient-2 {
+  background: linear-gradient(160deg, #2d1b4e 0%, #1a0a2e 50%, #0d1a3e 100%);
+}
+.wallpaper-gradient-3 {
+  background: linear-gradient(160deg, #1a2a1a 0%, #0d1a0d 50%, #1a1a2e 100%);
+}
+.wallpaper-dark {
+  background: #0a0a0a;
+}
+
+/* ===== 顶部时间大字 ===== */
+.desktop-time-block {
+  padding: 30px 28px 10px;
+  flex-shrink: 0;
+}
+.desktop-big-time {
+  font-size: 64px;
+  font-weight: 200;
+  color: #fff;
+  letter-spacing: -2px;
+  line-height: 1;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.desktop-big-date {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 6px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* ===== 网格区域 ===== */
+.desktop-grid-area {
+  flex: 1;
+  padding: 10px 16px 0;
+  overflow: hidden;
+}
+
+.desktop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 0;
+  height: 100%;
+}
+
+/* ===== 通用格子 ===== */
+.grid-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 4px 6px;
+  cursor: pointer;
+  position: relative;
+  border-radius: 14px;
+  transition: transform 0.1s;
+}
+.grid-cell:active {
+  transform: scale(0.93);
+}
+
+/* ===== App 图标 ===== */
+.app-icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+/* 图标玻璃高光 */
+.app-icon-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.18),
+    transparent
+  );
+  border-radius: 16px 16px 0 0;
+  pointer-events: none;
+}
+.app-icon-label-icon {
+  font-size: 28px;
+  line-height: 1;
+  display: block;
+}
+.app-icon-name {
+  font-size: 11px;
+  color: rgba(255,255,255,0.9);
+  margin-top: 5px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+
+/* 编辑模式抖动 */
+.grid-cell.edit-mode {
+  animation: wiggle 0.5s infinite alternate ease-in-out;
+}
+@keyframes wiggle {
+  from { transform: rotate(-1.5deg) scale(1.02); }
+  to   { transform: rotate(1.5deg) scale(1.02); }
+}
+
+/* 编辑模式删除按钮 */
+.app-delete-btn {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  background: #ff3b30;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+/* ===== 文件夹 ===== */
+.folder-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.folder-inner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 3px;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+}
+.folder-mini-icon {
+  border-radius: 4px;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 底部分页指示点 ===== */
+.desktop-page-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0 4px;
+  flex-shrink: 0;
+}
+.page-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transition: all 0.25s;
+  display: block;
+}
+.page-dot.active {
+  width: 18px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.9);
+}
+
+/* ===== Dock 栏 ===== */
+.desktop-dock {
+  height: 90px;
+  margin: 0 16px 8px;
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 16px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.dock-item:active {
+  transform: scale(0.9);
+}
+
+/* ===== 小组件占位（后续批次补全） ===== */
+.widget-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}

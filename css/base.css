@@ -1,0 +1,247 @@
+/* ===== 全局重置 ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #e8eaf0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* ===== 手机外壳 ===== */
+.phone-shell {
+  width: 393px;
+  height: 852px;
+  background: #0d0d0d;
+  border-radius: 54px;
+  position: relative;
+  box-shadow:
+    0 0 0 1.5px #3a3a3a,
+    0 0 0 5px #1a1a1a,
+    0 0 0 6px #2e2e2e,
+    0 50px 120px rgba(0, 0, 0, 0.6),
+    0 20px 40px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+/* 外壳高光边缘 */
+.phone-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 54px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(255,255,255,0.03) 100%
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ===== 侧键 ===== */
+.side-key {
+  position: absolute;
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+.side-key.left {
+  left: -4px;
+  width: 4px;
+}
+.side-key.right {
+  right: -4px;
+  width: 4px;
+}
+.side-key.volume-up {
+  top: 148px;
+  height: 44px;
+  border-radius: 3px 0 0 3px;
+}
+.side-key.volume-down {
+  top: 204px;
+  height: 44px;
+  border-radius: 3px 0 0 3px;
+}
+.side-key.power {
+  top: 172px;
+  height: 70px;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ===== 屏幕区域 ===== */
+.phone-screen {
+  position: absolute;
+  inset: 0;
+  border-radius: 54px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+/* ===== 刘海 ===== */
+.notch-bar {
+  height: 14px;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+.notch-pill {
+  width: 126px;
+  height: 36px;
+  background: #000;
+  border-radius: 0 0 20px 20px;
+  position: absolute;
+  top: 0;
+  border: 1.5px solid #1a1a1a;
+  border-top: none;
+}
+
+/* ===== 状态栏 ===== */
+.status-bar {
+  height: 22px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  color: #fff;
+}
+.status-time {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.signal-bar {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 12px;
+}
+.signal-bar span {
+  background: #fff;
+  width: 3px;
+  border-radius: 1px;
+  display: block;
+}
+.signal-bar span:nth-child(1) { height: 4px; }
+.signal-bar span:nth-child(2) { height: 6px; }
+.signal-bar span:nth-child(3) { height: 9px; }
+.signal-bar span:nth-child(4) { height: 12px; }
+.status-5g {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.battery {
+  width: 24px;
+  height: 12px;
+  border: 1.5px solid rgba(255,255,255,0.8);
+  border-radius: 3px;
+  position: relative;
+  padding: 1.5px;
+  display: flex;
+  align-items: center;
+}
+.battery-fill {
+  height: 100%;
+  width: 65%;
+  background: #fff;
+  border-radius: 1px;
+}
+.battery-cap {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 6px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 0 2px 2px 0;
+}
+
+/* ===== 主内容区 ===== */
+.screen-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== Home 指示条 ===== */
+.home-bar {
+  height: 30px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+.home-indicator {
+  width: 130px;
+  height: 5px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 5px;
+}
+
+/* ===== 通用导航栏 ===== */
+.nav-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 10px;
+  flex-shrink: 0;
+  position: relative;
+}
+.nav-back-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: rgba(0,0,0,0.06);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  flex-shrink: 0;
+}
+.nav-title {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111;
+}
+.nav-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ===== 滚动条全局隐藏 ===== */
+::-webkit-scrollbar { width: 0; height: 0; }
